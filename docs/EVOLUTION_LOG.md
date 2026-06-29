@@ -581,4 +581,17 @@ Five decisions executed with explicit zero-degradation checks.
 
 ---
 
+## Framework change — New agent: Requirements Challenger (v1.0.34)
+
+**Origin:** Downstream need (X5 «возврат за суперфаст» feature) — Spec Reviewer grades artifact quality but nothing adversarially challenges requirements or generates unaccounted scenarios (edge cases, failure/abuse/lifecycle paths). On a money-moving refund spec a single challenger run surfaced 4 critical / 13 high holes (double-refund on cancellation, TOCTOU dedup race, partial-write double-pay, refund-channel accounting) that the rubric-based review did not.
+
+**Action:**
+- Added `agents/requirements-challenger.md` — adversarial role: attacks a requirements artifact through 8 lenses (lifecycle, boundary, failure, fraud, race, business, ux, measurement), outputs challenged_requirements[] + unaccounted_scenarios[] with severity and suggested handling. Does not score, does not gate, does not rewrite — proposes; Product/Reviser act, cross-functional items escalate.
+- Registered in `AGENTS.md` (roster, sequencing note, routing rule, quality-loop note) and `agents/im-modes/routing-tables.md` (classification + starting-agent rows). Mandatory for money/refunds/loyalty/deletion/access/payments/partner-obligation artifacts; optional otherwise.
+- Runs in parallel with / right after Spec Reviewer on requirements artifacts, before freeze.
+
+**Quality risk check:** additive. New optional agent; does not change existing agent behavior, handoff contract, or the Generator→Spec Reviewer→Gatekeeper loop (Gatekeeper still decides on Spec Reviewer output). Backward compatible — existing downstreams gain the agent on next sync.
+
+---
+
 

@@ -31,6 +31,7 @@ Classify every incoming request before selecting an agent.
 | `standalone_copy` | Release notes, emails, notifications, or other copy request |
 | `marketing_strategy` | Marketing strategy, campaign creation, launch preparation, or marketing review |
 | `non_code_artifact_improvement` | Feature spec, task breakdown, or plan needs quality review |
+| `requirements_challenge` | Requirements artifact in a sensitive domain (money, refunds, loyalty, deletion, access, payments, partners) needs adversarial scenario review |
 | `workflow_continuation` | Agent returned a result; next step must be determined |
 | `system_audit` | User requests system audit, framework review, or health check |
 | `ambiguous` | Request does not clearly match any category |
@@ -71,6 +72,7 @@ Classify every incoming request before selecting an agent.
 | Builder completed implementation; no user-facing strings; Analytics Architect was used and instrumentation was changed | `Analytics Validator` |
 | Builder completed implementation; no user-facing strings; Analytics Architect was used but no instrumentation changes | `Security Reviewer` |
 | Non-code artifact needs quality review | `Spec Reviewer` (via quality loop) |
+| Requirements artifact in sensitive domain (money/refunds/loyalty/deletion/access/payments/partners) | `Requirements Challenger` (alongside Spec Reviewer) |
 | System audit, framework review, health check | `System Auditor` |
 
 After selecting the starting agent, return to `agents/iteration-manager.md` for fallback logic, constitutional rules, escalation logic, and output format.

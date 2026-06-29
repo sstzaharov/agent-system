@@ -63,6 +63,7 @@ The project prioritizes:
 | **Reviewer** | `agents/reviewer.md` | Verify implementation follows the plan; approve or request changes | Implement new features |
 | **Iteration Manager** | `agents/iteration-manager.md` | Route requests, manage transitions via modes (`agents/im-modes/`): onboarding, standard-workflow, quality-loop | Produce workflow artifacts (except append-only org memory) |
 | **Spec Reviewer** | `agents/spec-reviewer.md` | Evaluate non-code artifact quality using a scoring rubric | Write code; rewrite artifacts |
+| **Requirements Challenger** | `agents/requirements-challenger.md` | Adversarially challenge requirements; surface unaccounted scenarios (edge cases, failure/abuse/lifecycle paths) | Score quality; rewrite artifacts; expand scope unilaterally |
 | **Reviser** | `agents/reviser.md` | Apply `must_fix` changes from Spec Reviewer; preserve scope and intent | Produce original artifacts; change scope |
 | **Gatekeeper** | `agents/gatekeeper.md` | Decide accept / iterate / escalate for quality loops | Rewrite artifacts; make architectural decisions |
 | **System Auditor** | `agents/system-auditor.md` | Audit framework health across downstream projects; propose improvements | Implement changes; modify downstream files |
@@ -82,6 +83,7 @@ The project prioritizes:
 - **Security Reviewer** runs after Builder/Design Reviewer (or after Analytics Validator) and before Reviewer for all code changes.
 - **Analytics Validator** runs after Builder and before Security Reviewer when instrumentation was changed.
 - **Reviewer** is the final mandatory step for all code changes.
+- **Requirements Challenger** is optional in general but **mandatory** for requirements artifacts touching money, refunds, loyalty/points, deletion, access control, payments, or partner/legal obligations. Runs in parallel with or right after Spec Reviewer on a spec artifact, before it is frozen for engineering. Its findings feed Product/Reviser; findings needing cross-functional decisions (finance, legal, ops, other teams) are surfaced as escalations, not silently folded in. It does not score and does not gate — Gatekeeper still decides based on Spec Reviewer output.
 - **Iteration Manager** also appends structured entries to `docs/LESSONS_LEARNED.md` and `docs/KNOWN_PATTERNS.md` after completed workflows.
 
 ---
@@ -112,6 +114,7 @@ All requests are first interpreted by Iteration Manager, which determines the ap
 | Builder completed, code changes | Security Reviewer | Non-code changes only |
 | Security Reviewer passed, code must be validated | Reviewer | — |
 | New project setup, empty project docs | Onboarding (Discovery intake) | — |
+| Requirements artifact touching money/refunds/loyalty/deletion/access/payments/partners | Requirements Challenger (alongside Spec Reviewer) | Cosmetic/copy-only or single-step change |
 | System audit, framework review, health check | System Auditor | — |
 
 **Hard rules:**
@@ -174,6 +177,8 @@ Guided conversational onboarding for new projects. Phases: Discovery → Product
 # Quality Loop
 
 Non-code artifacts use: Generator → Spec Reviewer → Gatekeeper → [Reviser → Spec Reviewer ...]. Maximum **3** iterations. Does **not** replace mandatory code review.
+
+For requirements artifacts in sensitive domains (money, refunds, loyalty, deletion, access control, payments, partner/legal obligations), **Requirements Challenger** runs alongside Spec Reviewer (adversarial scenario generation). It does not gate the loop — Gatekeeper decides on Spec Reviewer output — but its findings drive Reviser edits and escalations before the artifact is frozen.
 
 Applicable artifact types, start/stop conditions, and loop lifecycle are in `agents/im-modes/quality-loop.md`. Escalation conditions are in `agents/iteration-manager.md`.
 
